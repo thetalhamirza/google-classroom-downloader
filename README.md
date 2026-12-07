@@ -118,7 +118,7 @@ Files are saved under the local `downloads/` folder by default:
 
 ```text
 downloads/
-└── Design and Analysis of Algorithms/
+└── Design and Analysis of Algorithms 🙏/
     ├── Week 1/
     │   ├── Lecture slides.pptx
     │   └── Reading.pdf
