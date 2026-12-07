@@ -1,0 +1,6 @@
+google-api-python-client>=2.100,<3
+google-auth>=2.23,<3
+google-auth-oauthlib>=1.1,<2
+google-auth-httplib2>=0.2,<1
+platformdirs>=4.0,<5
+rich>=13.6,<15

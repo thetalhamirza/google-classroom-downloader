@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Set up and test on Linux
+        if: runner.os != 'Windows'
+        run: |
+          chmod +x run.sh
+          ./setup.sh
+          .venv/bin/python -m pip install -r requirements-dev.txt
+          .venv/bin/python -m pytest
+          ./run.sh --version
+
+      - name: Set up and test on Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          setup.bat
+          .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+          .venv\Scripts\python.exe -m pytest
+          run.bat --version

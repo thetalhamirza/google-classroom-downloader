@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a reproducible problem without including private Classroom data
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the project. **Do not include credentials, tokens, course files, student data, teacher data, or private Classroom links.** Redact course names and Drive IDs from logs.
+
+  - type: input
+    id: version
+    attributes:
+      label: Application version
+      description: Run `./run.sh --version`.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python and operating system version
+      placeholder: "Python 3.12, Windows 11 or macOS 15"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Explain the problem and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Use non-sensitive examples and redact identifiers.
+      placeholder: |
+        1. Run ...
+        2. Select ...
+        3. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted output
+      description: Remove credentials, tokens, names, IDs, URLs, and course content before pasting.
+      render: shell
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed credentials, tokens, personal data, course content, private URLs, and identifiers.
+          required: true

@@ -1,0 +1,44 @@
+# Google OAuth secrets and local tokens — never commit these
+credentials.json
+credentials-*.json
+client_secret*.json
+*_client_secret.json
+token.json
+token-*.json
+*.token.json
+.credentials/
+
+# Downloaded/private course content
+downloads/
+Google Classroom Downloads/
+.classroom-downloader-manifest.json
+*.part
+
+# Python environments, caches, builds, and generated metadata
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+.venv/
+venv/
+ENV/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db
